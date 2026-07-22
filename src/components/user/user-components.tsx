@@ -1,11 +1,14 @@
 import assetsPath from "@/src/constants/assets-path";
 import { UserService } from "@/src/databases/services/user.service";
+import { colors } from "@/src/theme/color";
+import { Feather } from "@expo/vector-icons";
 import * as FileSystem from "expo-file-system/legacy";
 import * as ImagePicker from "expo-image-picker";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   Alert,
   Image,
+  Pressable,
   Text,
   TextInput,
   TouchableOpacity,
@@ -14,6 +17,7 @@ import {
 
 export function UserComponents() {
   const [loading, setLoading] = useState(false);
+  const [showInfo, setshowInfo] = useState(false);
   const isFirstRender = useRef(true);
   const [status, requestPermission] = ImagePicker.useMediaLibraryPermissions();
   const [user, setUser] = useState({
@@ -169,7 +173,10 @@ export function UserComponents() {
           />
         </TouchableOpacity>
 
-        <View className="flex-1 flex-col items-start justify-center">
+        <Pressable
+          onPress={() => setshowInfo(!showInfo)}
+          className="flex-1 flex-col items-start justify-center"
+        >
           <Text numberOfLines={1} className="text-xl font-bold text-white">
             {user.name}
           </Text>
@@ -179,33 +186,41 @@ export function UserComponents() {
           >
             {user.username}
           </Text>
+        </Pressable>
+        <Pressable onPress={() => setshowInfo(!showInfo)}>
+          <Feather
+            name={showInfo ? "chevron-up" : "chevron-down"}
+            color={colors.primary}
+            size={24}
+          />
+        </Pressable>
+      </View>
+      {showInfo && (
+        <View className="w-full gap-2 flex-col mt-2 items-start justify-center">
+          <TextInput
+            value={user.name}
+            onChangeText={(name) => setUser((prev) => ({ ...prev, name }))}
+            autoFocus={false}
+            autoCorrect={false}
+            autoCapitalize="words"
+            placeholderTextColor={"#ddd"}
+            className="text-white text-lg w-full bg-slate-500/15 rounded-lg p-3"
+          />
+
+          <TextInput
+            value={user.username}
+            onChangeText={(username) =>
+              setUser((prev) => ({ ...prev, username }))
+            }
+            autoFocus={false}
+            placeholderTextColor={"#ddd"}
+            autoCapitalize="none"
+            autoCorrect={false}
+            placeholder="Nome"
+            className="text-white text-lg w-full bg-slate-500/15  rounded-lg p-3"
+          />
         </View>
-      </View>
-
-      <View className="w-full gap-2 flex-col mt-2 items-start justify-center">
-        <TextInput
-          value={user.name}
-          onChangeText={(name) => setUser((prev) => ({ ...prev, name }))}
-          autoFocus={false}
-          autoCorrect={false}
-          autoCapitalize="words"
-          placeholderTextColor={"#ddd"}
-          className="text-white text-lg w-full bg-slate-500/15 rounded-lg p-3"
-        />
-
-        <TextInput
-          value={user.username}
-          onChangeText={(username) =>
-            setUser((prev) => ({ ...prev, username }))
-          }
-          autoFocus={false}
-          placeholderTextColor={"#ddd"}
-          autoCapitalize="none"
-          autoCorrect={false}
-          placeholder="Nome"
-          className="text-white text-lg w-full bg-slate-500/15  rounded-lg p-3"
-        />
-      </View>
+      )}
     </View>
   );
 }
