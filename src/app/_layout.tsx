@@ -1,6 +1,6 @@
 import { useFonts } from "expo-font";
 import * as Notifications from "expo-notifications";
-import { Stack } from "expo-router";
+import { router, Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { SQLiteProvider } from "expo-sqlite";
 import { StatusBar } from "expo-status-bar";
@@ -8,6 +8,7 @@ import { useEffect } from "react";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { initializeDatabase } from "../databases/init-databases";
+import { scheduleFrasesNotifications } from "../services/notifications.service";
 import "./global.css";
 
 Notifications.setNotificationHandler({
@@ -43,6 +44,36 @@ export default function RootLayout() {
       SplashScreen.hide();
     }
   }, [loaded]);
+
+  useEffect(() => {
+    async function setupNotifications() {
+      const { status } = await Notifications.requestPermissionsAsync();
+
+      if (status === "granted") {
+        await Notifications.setNotificationChannelAsync("frases", {
+          name: "Frases diárias",
+          importance: Notifications.AndroidImportance.HIGH,
+        });
+        await scheduleFrasesNotifications();
+      }
+    }
+
+    setupNotifications();
+  }, []);
+
+  useEffect(() => {
+    const subscription = Notifications.addNotificationResponseReceivedListener(
+      (response) => {
+        const id = response.notification.request.content.data.fraseId;
+
+        if (id) {
+          router.push(`/(routes)/frases/${id}`);
+        }
+      },
+    );
+
+    return () => subscription.remove();
+  }, []);
 
   if (!loaded) {
     return null;

@@ -196,7 +196,7 @@ export function PickerBackgroundStudio({ onChange, editor }: Props) {
             {tab === "position" && (
               <>
                 <Text style={{ color: "#fff" }}>
-                  Posição (Vertical) {editor.background.position.x}
+                  Posição (Horizontal) {editor.background.position.x}
                 </Text>
 
                 <Slider
@@ -222,7 +222,7 @@ export function PickerBackgroundStudio({ onChange, editor }: Props) {
                 />
 
                 <Text style={{ color: "#fff" }}>
-                  Posição (Horizontal) {editor.background.position.y}
+                  Posição (Vertical) {editor.background.position.y}
                 </Text>
 
                 <Slider

@@ -1,5 +1,5 @@
 import { FrasesCard } from "@/src/components/frases/frases-card";
-import Frases, { FraseType } from "@/src/data/frases";
+import Frases, { FraseType } from "@/src/data/frases/Frases";
 import { Feather } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import { FlatList, Pressable, StyleSheet, Text, View } from "react-native";
@@ -51,6 +51,8 @@ const s = StyleSheet.create({
     marginRight: 6,
   },
   list: {
-    padding: 7,
+    marginHorizontal: 10,
+    marginBottom: 16,
+    backgroundColor: "rgba(255,255,255,.07)",
   },
 });

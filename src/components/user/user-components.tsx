@@ -153,13 +153,13 @@ export function UserComponents() {
   }, [user.name, user.username, user.avatar, user]);
 
   return (
-    <View className="w-full p-4 rounded-lg bg-gray-400/50 my-4">
+    <View className="w-full p-4 rounded-lg bg-[rgba(255,255,255,.07)] my-4">
       <View className="flex-row items-center gap-2 ">
         <TouchableOpacity
           disabled={loading}
           activeOpacity={0.6}
           onPress={pickImage}
-          style={{ width: 50, height: 50, borderRadius: 999999 }}
+          style={{ width: 40, height: 40, borderRadius: 999999 }}
           className="border-2 border-primary  overflow-hidden"
         >
           <Image
@@ -182,10 +182,7 @@ export function UserComponents() {
         </View>
       </View>
 
-      <View className="w-full flex-col mt-1 items-start justify-center">
-        <Text numberOfLines={1} className="text-lg font-medium text-white/90">
-          Nome
-        </Text>
+      <View className="w-full gap-2 flex-col mt-2 items-start justify-center">
         <TextInput
           value={user.name}
           onChangeText={(name) => setUser((prev) => ({ ...prev, name }))}
@@ -193,11 +190,9 @@ export function UserComponents() {
           autoCorrect={false}
           autoCapitalize="words"
           placeholderTextColor={"#ddd"}
-          className="text-white text-lg w-full bg-slate-500/50 rounded-lg p-3"
+          className="text-white text-lg w-full bg-slate-500/15 rounded-lg p-3"
         />
-        <Text numberOfLines={1} className="text-lg font-medium text-white/90">
-          Nome de usuario
-        </Text>
+
         <TextInput
           value={user.username}
           onChangeText={(username) =>
@@ -208,7 +203,7 @@ export function UserComponents() {
           autoCapitalize="none"
           autoCorrect={false}
           placeholder="Nome"
-          className="text-white text-lg w-full bg-slate-500/50 rounded-lg p-3"
+          className="text-white text-lg w-full bg-slate-500/15  rounded-lg p-3"
         />
       </View>
     </View>

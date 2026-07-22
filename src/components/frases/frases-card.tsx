@@ -1,4 +1,4 @@
-import { FraseType } from "@/src/data/frases";
+import { FraseType } from "@/src/data/frases/Frases";
 import { colors } from "@/src/theme/color";
 import { Feather } from "@expo/vector-icons";
 import { Pressable, Text, View } from "react-native";
@@ -13,7 +13,7 @@ export function FrasesCard({
   return (
     <Pressable
       onPress={onCick}
-      className="flex-row items-center justify-between p-3 bg-gray-800/30"
+      className="flex-row items-center justify-between p-3 "
     >
       <View className="flex-col items-start justify-center">
         <Text className="text-lg font-bold text-text-primary ">{data.id}</Text>

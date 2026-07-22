@@ -1,7 +1,5 @@
 import assetsPath from "@/src/constants/assets-path";
 import { TemplatePronto } from "@/src/data/template";
-import { colors } from "@/src/theme/color";
-import { FontAwesome } from "@expo/vector-icons";
 import React, { useState } from "react";
 import { Dimensions, Image, Pressable, StyleSheet, View } from "react-native";
 
@@ -10,10 +8,10 @@ const ITEM_WIDTH = Dimensions.get("window").width / numColumns - 12;
 
 type Props = {
   data: TemplatePronto;
-  onSelect: (config: Editor) => void; // 👈 1. Nova prop para injetar o template no editor principal
+  onSelect: (config: Editor) => void;
 };
 
-export function TampleteCard({ data, onSelect }: Props) {
+export function TemplateCard({ data, onSelect }: Props) {
   const [favorite, setfavorite] = useState(false);
 
   return (
@@ -39,7 +37,7 @@ export function TampleteCard({ data, onSelect }: Props) {
           },
         ]}
       >
-        <Pressable
+        {/* <Pressable
           onPress={(e) => {
             e.stopPropagation();
             setfavorite(!favorite);
@@ -51,7 +49,7 @@ export function TampleteCard({ data, onSelect }: Props) {
             color={colors.primary}
             size={20}
           />
-        </Pressable>
+        </Pressable> */}
       </View>
     </Pressable>
   );
@@ -61,11 +59,19 @@ const s = StyleSheet.create({
   item: {
     width: ITEM_WIDTH,
     backgroundColor: "#111",
-    borderRadius: 12,
+    borderRadius: 16,
     overflow: "hidden",
     position: "relative",
-    borderWidth: 1,
-    borderColor: colors.primary,
+
+    // Sombras
+    elevation: 6,
+    shadowColor: "#fff",
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.6,
+    shadowRadius: 10,
+
+    borderColor: "#fff",
+    borderWidth: 0.3,
   },
   image: {
     width: "100%",

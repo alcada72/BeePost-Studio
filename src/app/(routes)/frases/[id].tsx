@@ -1,4 +1,4 @@
-import Frases from "@/src/data/frases";
+import Frases from "@/src/data/frases/Frases";
 import { colors } from "@/src/theme/color";
 import { Feather } from "@expo/vector-icons";
 import { useLocalSearchParams, useRouter } from "expo-router";
@@ -71,6 +71,15 @@ export default function Page() {
             {frases?.id}
           </Text>
         </View>
+
+        <Pressable>
+          <Feather
+            onPress={() => router.push(`/(routes)/frases/frase/${id}`)}
+            name="shuffle"
+            size={24}
+            color={colors.primary}
+          />
+        </Pressable>
       </View>
 
       <FlatList
@@ -96,6 +105,7 @@ const s = StyleSheet.create({
     height: 50,
     flexDirection: "row",
     alignItems: "center",
+    justifyContent: "space-between",
     marginRight: 6,
   },
   list: {

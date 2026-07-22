@@ -16,7 +16,7 @@ const TEMPLATES_PRONTOS: TemplatePronto[] = [
   {
     id: "dark_neon",
     name: "Anúncio Neon",
-    thumbnail: require("@/assets/templates/thumb_um.png"),
+    thumbnail: require("@/assets/templates/thumb-um.jpeg"),
     config: {
       align: "left",
       background: { color: "#000", type: "solid" },
@@ -44,7 +44,7 @@ const TEMPLATES_PRONTOS: TemplatePronto[] = [
   {
     id: "vibe_amarela",
     name: "Motivacional Amarelo",
-    thumbnail: require("@/assets/templates/thumb_tres.png"),
+    thumbnail: require("@/assets/templates/thumb-tres.jpeg"),
     config: {
       align: "center",
       background: { color: "#000", type: "solid" },
@@ -72,7 +72,7 @@ const TEMPLATES_PRONTOS: TemplatePronto[] = [
   {
     id: "dark_neon",
     name: "Anúncio Neon",
-    thumbnail: require("@/assets/templates/thumb_dois.png"),
+    thumbnail: require("@/assets/templates/thumb-dois.jpeg"),
     config: {
       align: "center",
       background: {
@@ -105,7 +105,7 @@ const TEMPLATES_PRONTOS: TemplatePronto[] = [
   {
     id: "Imagem_de_arte",
     name: "Textto com imagem",
-    thumbnail: require("@/assets/templates/thumb_quatro.png"),
+    thumbnail: require("@/assets/templates/thumb-quatro.jpeg"),
     config: {
       align: "center",
       background: {

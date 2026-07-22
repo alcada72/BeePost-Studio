@@ -1,5 +1,5 @@
 import { HeaderHome } from "@/src/components/home/header-home";
-import { TampleteCard } from "@/src/components/tamplete/templete-card";
+import { TemplateCard } from "@/src/components/tamplete/templete-card";
 import { UserComponents } from "@/src/components/user/user-components";
 import TEMPLATES_PRONTOS from "@/src/data/template";
 import { useRouter } from "expo-router";
@@ -19,7 +19,7 @@ export default function Page() {
         data={TEMPLATES_PRONTOS}
         contentContainerStyle={s.list}
         renderItem={({ item }) => (
-          <TampleteCard
+          <TemplateCard
             data={item}
             onSelect={(config) => {
               router.push({

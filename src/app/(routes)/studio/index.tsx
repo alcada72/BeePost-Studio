@@ -15,7 +15,14 @@ import { usePermissions } from "expo-media-library";
 import * as Notifications from "expo-notifications";
 import { useLocalSearchParams } from "expo-router";
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { ActivityIndicator, Alert, Keyboard, Text, View } from "react-native";
+import {
+  ActivityIndicator,
+  Alert,
+  Keyboard,
+  Text,
+  Vibration,
+  View,
+} from "react-native";
 import ViewShot from "react-native-view-shot";
 
 const width = 336;
@@ -194,22 +201,30 @@ export default function Page() {
           },
           trigger: {
             type: Notifications.SchedulableTriggerInputTypes.TIME_INTERVAL,
-            seconds: 1,
+            seconds: 0.1,
             repeats: false,
           },
         });
+        Vibration.vibrate();
       } catch (error) {
         console.log("erro na captura", error);
-        Alert.alert("Erro ao salvar", "Ocorreu um erro ao salvar a imagem");
+        await Notifications.scheduleNotificationAsync({
+          content: {
+            title: "Erro ao salvar",
+            body: "correu um erro ao salvar a imagem",
+            data: {},
+          },
+          trigger: {
+            type: Notifications.SchedulableTriggerInputTypes.TIME_INTERVAL,
+            seconds: 0.1,
+            repeats: false,
+          },
+        });
       } finally {
         setLoading(false);
       }
     }
   }
-
-  useEffect(() => {
-    fetchUser();
-  }, []);
 
   const fetchUser = useCallback(
     async (userId = 1) => {
@@ -231,6 +246,10 @@ export default function Page() {
     },
     [getUser],
   );
+
+  useEffect(() => {
+    fetchUser();
+  }, []);
 
   const handleToolChange = (tool: string) => {
     if (
